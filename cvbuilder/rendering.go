@@ -19,7 +19,7 @@ func renderTemplate(
 	outputName string,
 	isJobApplication bool,
 	templateData any,
-) (outputPath string, returnedErr error) {
+) (outputPath string, returnErr error) {
 	outputPath, directories := getRenderOutputPath(outputName, isJobApplication)
 
 	permissions := fs.FileMode(0755)
@@ -31,7 +31,7 @@ func renderTemplate(
 	if err != nil {
 		return "", wrap.Errorf(err, "failed to create template output file '%s'", outputPath)
 	}
-	defer errclose.Closef(outputFile, &returnedErr, "template output file '%s'", outputPath)
+	defer errclose.Closef(outputFile, &returnErr, "template output file '%s'", outputPath)
 
 	templates, err := parseTemplates()
 	if err != nil {
